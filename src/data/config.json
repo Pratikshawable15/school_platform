@@ -1,0 +1,64 @@
+{
+  "theme": {
+    "primary": "bg-blue-900",
+    "textPrimary": "text-blue-900",
+    "accent": "bg-yellow-500"
+  },
+  "school": {
+    "name": "Excellence Public School",
+    "tagline": "Nurturing Minds, Shaping Futures",
+    "affiliation_id": "123456"
+  },
+  "contact": {
+    "phone": "+91 98765 43210",
+    "email": "info@schooldomain.com",
+    "address": "123, School Campus Road, Akola, Maharashtra"
+  },
+  "homepage": {
+    "hero": {
+      "headline": "Empowering The Leaders of Tomorrow",
+      "subheadline": "Providing a safe, comprehensive, and competitive learning ecosystem.",
+      "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200",
+      "variant": "text-slider",
+      "layout": {
+        "height": "min-h-[60vh] md:min-h-[80vh]",
+        "overlayOpacity": "bg-black/50",
+        "textAlignment": "left",
+        "headlineSize": "text-3xl md:text-5xl lg:text-7xl",
+        "subheadlineSize": "text-sm md:text-base lg:text-lg"
+      },
+      "media": [
+        {
+          "type": "image",
+          "src": "https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=1200",
+          "headline": "Grow Through Fun & Creativity",
+          "subheadline": "✨ Nurturing 1000+ Success Stories and Counting...",
+          "ctaText": "Book A School Visit",
+          "ctaLink": "/admission"
+        },
+        {
+          "type": "video",
+          "src": "https://www.w3schools.com/html/mov_bbb.mp4",
+          "headline": "State of the Art Facilities",
+          "subheadline": "",
+          "ctaText": "",
+          "ctaLink": ""
+        }
+      ]
+    },
+    "stats": [
+      { "value": "1500+", "label": "Active Students" },
+      { "value": "75+", "label": "Expert Faculty" },
+      { "value": "100%", "label": "CBSE Pass Rate" },
+      { "value": "15+", "label": "Sports & Labs" }
+    ],
+    "welcome": {
+      "tagline": "Welcome to Our School",
+      "title": "A Legacy of Academic Perfection and Holistic Progression",
+      "description": "We focus strictly on the physical, cognitive, and creative development of your child. Our curriculum features structured lesson plans optimized to convert standard education into dynamic foundational knowledge.",
+      "mission": "To build foundational capability through tailored pedagogy.",
+      "vision": "Cultivating ethical global citizens backed by modern skills.",
+      "image": "https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=800"
+    }
+  }
+}
