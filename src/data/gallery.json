@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Classroom Learning",
+    "image": "https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=900"
+  },
+  {
+    "title": "Campus Life",
+    "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=900"
+  },
+  {
+    "title": "Creative Activities",
+    "image": "https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=900"
+  },
+  {
+    "title": "Teamwork & Events",
+    "image": "https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=900"
+  },
+  {
+    "title": "Sports & Fitness",
+    "image": "https://images.unsplash.com/photo-1571019613914-85f342c6a11e?q=80&w=900"
+  },
+  {
+    "title": "Student Achievements",
+    "image": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=900"
+  }
+]

@@ -1,46 +1,284 @@
-import Link from 'next/link';
-import config from '@/data/config.json';
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import config from "@/data/config.json";
+import siteContent from "@/data/siteContent.json";
+
+const { aboutLinks, academicLinks } = siteContent.navigation;
 
 export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [academicsOpen, setAcademicsOpen] = useState(false);
+  const headerRef = useRef(null);
+
+  const closeMenus = () => {
+    setMenuOpen(false);
+    setAboutOpen(false);
+    setAcademicsOpen(false);
+  };
+
+  const toggleAbout = () => {
+    setAboutOpen((open) => !open);
+    setAcademicsOpen(false);
+  };
+
+  const toggleAcademics = () => {
+    setAcademicsOpen((open) => !open);
+    setAboutOpen(false);
+  };
+
+  const toggleMobileMenu = () => {
+    setMenuOpen((open) => !open);
+    setAboutOpen(false);
+    setAcademicsOpen(false);
+  };
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (!headerRef.current?.contains(event.target)) {
+        closeMenus();
+      }
+    };
+
+    const handleScroll = () => {
+      closeMenus();
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("touchstart", handleOutsideClick);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("touchstart", handleOutsideClick);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
-    <>
-      <div className={`${config.theme.primary} text-white text-xs py-2 px-4 flex justify-between items-center flex-wrap gap-2`}>
-        <div>
-          <span className="mr-4"><strong>Affiliation No:</strong> {config.school.affiliation_id}</span>
-          <span><strong>Contact:</strong> {config.contact.phone}</span>
+    <header ref={headerRef} className="sticky top-0 z-50">
+      <div
+        className={`${config.theme.primary} text-white text-xs py-2 px-4 flex flex-col items-start gap-2 sm:flex-row sm:justify-between sm:items-center`}
+      >
+        <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+          <span>
+            <strong>Affiliation No:</strong> {config.school.affiliation_id}
+          </span>
+          <span>
+            <strong>Contact:</strong> {config.contact.phone}
+          </span>
         </div>
-        <div>
-          <Link href="/admission" className={`${config.theme.accent} hover:opacity-90 text-blue-900 font-bold px-3 py-1 rounded transition`}>
-            Admission Open
-          </Link>
-        </div>
+        <Link
+          href="/admission"
+          onClick={closeMenus}
+          className={`${config.theme.accent} hover:opacity-90 text-blue-900 font-bold px-3 py-1 rounded transition`}
+        >
+          Admission Open
+        </Link>
       </div>
 
-      <nav className="bg-white shadow-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
-          <Link href="/" className="flex items-center space-x-3">
-            <div className={`w-12 h-12 ${config.theme.primary} rounded-full flex items-center justify-center text-white font-bold text-xl`}>
+      <nav className="bg-white shadow-md">
+        <div className="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
+          <Link
+            href="/"
+            className="flex min-w-0 items-center gap-3"
+            onClick={closeMenus}
+          >
+            <div
+              className={`w-10 h-10 sm:w-12 sm:h-12 ${config.theme.primary} rounded-full flex items-center justify-center text-white font-bold text-lg sm:text-xl shrink-0`}
+            >
               {config.school.name.charAt(0)}
             </div>
-            <div>
-              <span className={`font-extrabold text-xl ${config.theme.textPrimary} block tracking-tight`}>
+            <div className="min-w-0">
+              <span
+                className={`font-extrabold text-base sm:text-xl ${config.theme.textPrimary} block tracking-tight leading-tight`}
+              >
                 {config.school.name}
               </span>
-              <span className="text-xs text-gray-500 block uppercase tracking-wider">
+              <span className="text-[10px] sm:text-xs text-gray-500 block uppercase tracking-wider leading-snug">
                 {config.school.tagline}
               </span>
             </div>
           </Link>
-          
-          <div className="hidden md:flex space-x-6 font-semibold text-gray-700 text-sm">
-            <Link href="/" className={`hover:${config.theme.textPrimary} transition`}>Home</Link>
-            <Link href="/about" className={`hover:${config.theme.textPrimary} transition`}>About Us</Link>
-            <Link href="/academics" className={`hover:${config.theme.textPrimary} transition`}>Academics</Link>
-            <Link href="/mpd" className="hover:text-red-700 text-red-600 transition">CBSE MPD</Link>
-            <Link href="/contact" className={`hover:${config.theme.textPrimary} transition`}>Contact</Link>
+
+          <div className="hidden lg:flex items-center gap-3 xl:gap-5 font-semibold text-gray-700 text-sm ml-auto">
+            <Link href="/" onClick={closeMenus} className={`hover:${config.theme.textPrimary} transition`}>
+              Home
+            </Link>
+
+            <div className="relative">
+              <button
+                type="button"
+                onClick={toggleAbout}
+                className={`hover:${config.theme.textPrimary} transition flex items-center gap-1`}
+              >
+                About Us
+                <span className="text-xs">{aboutOpen ? "^" : "v"}</span>
+              </button>
+
+              {aboutOpen && (
+                <div className="absolute top-8 left-0 bg-white shadow-lg rounded-md py-2 w-56 z-50 border">
+                  {aboutLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={closeMenus}
+                      className="block px-4 py-2 hover:bg-gray-100"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="relative">
+              <button
+                type="button"
+                onClick={toggleAcademics}
+                className={`hover:${config.theme.textPrimary} transition flex items-center gap-1`}
+              >
+                Academics
+                <span className="text-xs">{academicsOpen ? "^" : "v"}</span>
+              </button>
+
+              {academicsOpen && (
+                <div className="absolute top-8 left-0 bg-white shadow-lg rounded-md py-2 w-60 z-50 border">
+                  {academicLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={closeMenus}
+                      className="block px-4 py-2 hover:bg-gray-100"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <Link href="/facilities" onClick={closeMenus} className={`hover:${config.theme.textPrimary} transition`}>
+              Facilities
+            </Link>
+
+            <Link href="/committees" onClick={closeMenus} className={`hover:${config.theme.textPrimary} transition`}>
+              Committees
+            </Link>
+
+            <Link href="/gallery" onClick={closeMenus} className={`hover:${config.theme.textPrimary} transition`}>
+              Gallery
+            </Link>
+
+            <Link href="/admission" onClick={closeMenus} className={`hover:${config.theme.textPrimary} transition`}>
+              Admission
+            </Link>
+
+            <Link href="/mpd" onClick={closeMenus} className="hover:text-red-700 text-red-600 transition">
+              CBSE MPD
+            </Link>
+
+            <Link href="/contact" onClick={closeMenus} className={`hover:${config.theme.textPrimary} transition`}>
+              Contact
+            </Link>
           </div>
+
+          <button
+            type="button"
+            className="lg:hidden shrink-0 text-sm font-bold border border-gray-200 rounded px-3 py-2 leading-none"
+            onClick={toggleMobileMenu}
+            aria-label="Toggle navigation menu"
+          >
+            Menu
+          </button>
         </div>
+
+        {menuOpen && (
+          <div className="lg:hidden bg-white shadow-md px-4 py-4 space-y-4 font-semibold text-gray-700">
+            <Link href="/" className="block" onClick={closeMenus}>
+              Home
+            </Link>
+
+            <div>
+              <button
+                type="button"
+                onClick={toggleAbout}
+                className={`hover:${config.theme.textPrimary} transition flex items-center gap-1`}
+              >
+                About Us
+                <span>{aboutOpen ? "^" : "v"}</span>
+              </button>
+
+              {aboutOpen && (
+                <div className="mt-2 bg-white shadow-lg rounded-md py-3 w-full">
+                  {aboutLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="block px-4 py-2 hover:bg-gray-100"
+                      onClick={closeMenus}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div>
+              <button
+                type="button"
+                onClick={toggleAcademics}
+                className={`hover:${config.theme.textPrimary} transition flex items-center gap-1`}
+              >
+                Academics
+                <span>{academicsOpen ? "^" : "v"}</span>
+              </button>
+
+              {academicsOpen && (
+                <div className="mt-2 bg-white shadow-lg rounded-md py-3 w-full">
+                  {academicLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="block px-4 py-2 hover:bg-gray-100"
+                      onClick={closeMenus}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <Link href="/facilities" className="block" onClick={closeMenus}>
+              Facilities
+            </Link>
+
+            <Link href="/committees" className="block" onClick={closeMenus}>
+              Committees
+            </Link>
+
+            <Link href="/gallery" className="block" onClick={closeMenus}>
+              Gallery
+            </Link>
+
+            <Link href="/admission" className="block" onClick={closeMenus}>
+              Admission
+            </Link>
+
+            <Link href="/mpd" className="block text-red-600" onClick={closeMenus}>
+              CBSE MPD
+            </Link>
+
+            <Link href="/contact" className="block" onClick={closeMenus}>
+              Contact
+            </Link>
+          </div>
+        )}
       </nav>
-    </>
+    </header>
   );
 }

@@ -3,6 +3,7 @@ import Hero from '@/components/home/Hero';
 import StatsGrid from '@/components/home/StatsGrid';
 import WelcomeSection from '@/components/home/WelcomeSection';
 
+
 export default function Home() {
   const { theme, homepage } = config;
 

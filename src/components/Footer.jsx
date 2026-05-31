@@ -1,27 +1,35 @@
 import Link from 'next/link';
 import config from '@/data/config.json';
+import siteContent from '@/data/siteContent.json';
 
 export default function Footer() {
+  const { quickLinks } = siteContent.navigation;
+
   return (
     <footer className="bg-gray-900 text-gray-300 pt-12 pb-6 mt-16">
-      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
         <div>
           <h4 className="text-white font-bold text-lg mb-4">About Our School</h4>
-          <p className="text-sm text-gray-400 leading-relaxed">Dedicated to academic rigor and holistic development, preparing students to lead tomorrow with integrity and wisdom.</p>
+          <p className="text-sm text-gray-400 leading-relaxed">{siteContent.footer.aboutText}</p>
         </div>
         <div>
           <h4 className="text-white font-bold text-lg mb-4">Quick Links</h4>
           <ul className="space-y-2 text-sm">
-            <li><Link href="/about" className="hover:text-white transition">About Us</Link></li>
-            <li><Link href="/academics" className="hover:text-white transition">Academic Programs</Link></li>
-            <li><Link href="/mpd" className="hover:text-white transition">Mandatory Public Disclosure</Link></li>
+            {quickLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="hover:text-white transition">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
         <div>
           <h4 className="text-white font-bold text-lg mb-4">CBSE Compliance</h4>
           <ul className="space-y-2 text-sm text-gray-400">
             <li>Affiliation ID: {config.school.affiliation_id}</li>
-            <li>Status: Secondary & Senior Secondary</li>
+            <li>Status: {siteContent.footer.complianceStatus}</li>
+            <li><Link href="/committees" className="hover:text-white transition">School Committees</Link></li>
           </ul>
         </div>
         <div>
@@ -29,11 +37,41 @@ export default function Footer() {
           <p className="text-sm text-gray-400 mb-2">{config.contact.address}</p>
           <p className="text-sm text-white font-semibold">Email: {config.contact.email}</p>
         </div>
+        <div>
+          <h4 className="text-white font-bold text-lg mb-4">Timings</h4>
+          <ul className="space-y-2 text-sm text-gray-400">
+            {siteContent.footer.timings.map((timing) => (
+              <li key={timing}>{timing}</li>
+            ))}
+          </ul>
+          <div className="flex gap-3 mt-5">
+            {siteContent.footer.socialLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="w-9 h-9 rounded bg-gray-800 flex items-center justify-center text-white hover:bg-gray-700 transition"
+                aria-label={link.label}
+              >
+                {link.text}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="mt-8 bg-white py-6">
+        <div className="max-w-7xl mx-auto px-4">
+          <iframe
+            title="School location map"
+            src={siteContent.footer.mapUrl}
+            className="block w-full h-56 border-0"
+            loading="lazy"
+          />
+        </div>
       </div>
       <hr className="border-gray-800 my-8" />
       <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
         <p>&copy; {new Date().getFullYear()} {config.school.name}. All Rights Reserved.</p>
-        <p>Designed and Managed via Custom Single-Tenant Framework</p>
+        <p>{siteContent.footer.credits}</p>
       </div>
     </footer>
   );

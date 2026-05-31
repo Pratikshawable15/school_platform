@@ -1,0 +1,313 @@
+{
+  "navigation": {
+    "aboutLinks": [
+      {
+        "href": "/about/mission-vision",
+        "label": "Mission & Vision",
+        "description": "Understand the values and direction that guide our school community."
+      },
+      {
+        "href": "/about/school-overview",
+        "label": "School Overview",
+        "description": "Learn about our academic environment, student life, and school culture."
+      },
+      {
+        "href": "/about/principal-desk",
+        "label": "Principal Desk",
+        "description": "Read a message from the principal for students, parents, and visitors."
+      },
+      {
+        "href": "/about/collaborations",
+        "label": "Collaborations",
+        "description": "Explore partnerships and programs that enrich learning experiences."
+      },
+      {
+        "href": "/about/our-campus",
+        "label": "Our Campus",
+        "description": "Take a look at the facilities and spaces that support holistic growth."
+      },
+      {
+        "href": "/about/our-team",
+        "label": "Our Team",
+        "description": "Meet the educators and staff who help shape the school experience."
+      }
+    ],
+    "academicLinks": [
+      {
+        "href": "/academics/curriculum-details",
+        "label": "Curriculum Details",
+        "description": "Review the academic structure, subject focus, and learning approach."
+      },
+      {
+        "href": "/academics/learning-resources",
+        "label": "Learning Resources",
+        "description": "Explore resources that support classroom learning and independent study."
+      },
+      {
+        "href": "/academics/academic-calendar",
+        "label": "Academic Calendar",
+        "description": "View important holidays, events, assessments, and school activities."
+      },
+      {
+        "href": "/academics/student-services",
+        "label": "Student Services",
+        "description": "Learn about academic guidance, student care, and support systems."
+      },
+      {
+        "href": "/academics/alumni-association",
+        "label": "Alumni Association",
+        "description": "Connect with former students and celebrate the school community."
+      },
+      {
+        "href": "/academics/enrichment-activities",
+        "label": "Enrichment Activities",
+        "description": "Discover activities that build confidence, creativity, and leadership."
+      },
+      {
+        "href": "/academics/academic-achievements",
+        "label": "Academic Achievements",
+        "description": "See highlights of student performance, recognition, and excellence."
+      }
+    ],
+    "quickLinks": [
+      { "href": "/about", "label": "About Us" },
+      { "href": "/academics", "label": "Academic Programs" },
+      { "href": "/admission", "label": "Admission" },
+      { "href": "/facilities", "label": "Facilities" },
+      { "href": "/committees", "label": "Committees" },
+      { "href": "/gallery", "label": "Gallery" },
+      { "href": "/mpd", "label": "Mandatory Public Disclosure" }
+    ]
+  },
+  "footer": {
+    "aboutText": "Dedicated to academic rigor and holistic development, preparing students to lead tomorrow with integrity and wisdom.",
+    "complianceStatus": "Secondary & Senior Secondary",
+    "timings": ["School: 8:00 AM - 2:30 PM", "Office: 9:00 AM - 4:00 PM", "Monday to Saturday"],
+    "mapUrl": "https://www.google.com/maps?q=Akola%2C%20Maharashtra&output=embed",
+    "credits": "Designed and Managed via Custom Single-Tenant Framework",
+    "socialLinks": [
+      { "label": "Facebook", "text": "f", "href": "#" },
+      { "label": "Instagram", "text": "in", "href": "#" },
+      { "label": "YouTube", "text": "yt", "href": "#" }
+    ]
+  },
+  "about": {
+    "collaborations": [
+      "Academic enrichment programs and workshops",
+      "Student development activities and competitions",
+      "Community engagement and awareness initiatives",
+      "Skill-building sessions for future-ready learning"
+    ],
+    "campusFacilities": [
+      "Smart classrooms",
+      "Science and computer labs",
+      "Sports and activity areas",
+      "Library and reading spaces",
+      "Safe transport support",
+      "Clean and supervised campus"
+    ],
+    "teamGroups": [
+      {
+        "title": "Academic Leadership",
+        "description": "Guiding curriculum planning, classroom quality, and student progress."
+      },
+      {
+        "title": "Expert Faculty",
+        "description": "Supporting students with subject knowledge, mentoring, and care."
+      },
+      {
+        "title": "Student Support Staff",
+        "description": "Helping maintain a safe, organized, and welcoming school environment."
+      }
+    ]
+  },
+  "academics": {
+    "curriculumPoints": [
+      "Concept-focused classroom teaching",
+      "Regular assessments and progress tracking",
+      "Balanced attention to academics and skill development",
+      "Age-appropriate learning plans for each stage"
+    ],
+    "learningResources": [
+      {
+        "title": "Library Support",
+        "description": "Reading material and reference support for deeper learning."
+      },
+      {
+        "title": "Digital Learning",
+        "description": "Technology-enabled resources to strengthen classroom concepts."
+      },
+      {
+        "title": "Lab-Based Learning",
+        "description": "Practical exposure through science, computer, and activity labs."
+      }
+    ],
+    "studentServices": [
+      "Academic guidance and mentoring",
+      "Student wellbeing and support",
+      "Career awareness and counselling activities",
+      "Parent-teacher communication",
+      "Remedial and enrichment support",
+      "Discipline and attendance monitoring"
+    ],
+    "enrichmentActivities": [
+      "Debate and public speaking",
+      "Art, music, and cultural programs",
+      "Sports and fitness activities",
+      "Science exhibitions and project work",
+      "Leadership and house activities",
+      "Community awareness programs"
+    ],
+    "holidays": [
+      { "date": "14 April", "day": "Tuesday", "title": "Dr. Ambedkar Jayanti" },
+      { "date": "15 August", "day": "Saturday", "title": "Independence Day" },
+      { "date": "02 October", "day": "Friday", "title": "Gandhi Jayanti" },
+      { "date": "20 October", "day": "Tuesday", "title": "Diwali Break Begins" },
+      { "date": "25 December", "day": "Friday", "title": "Christmas" },
+      { "date": "26 January", "day": "Tuesday", "title": "Republic Day" }
+    ],
+    "events": [
+      { "month": "June", "title": "School Reopening & Orientation" },
+      { "month": "July", "title": "Investiture Ceremony" },
+      { "month": "August", "title": "Independence Day Celebration" },
+      { "month": "September", "title": "Half Yearly Assessment" },
+      { "month": "November", "title": "Sports & Fitness Activities" },
+      { "month": "December", "title": "Annual Cultural Event" },
+      { "month": "February", "title": "Revision and Practical Activities" },
+      { "month": "March", "title": "Final Examination and Result Planning" }
+    ],
+    "boardResults": [
+      { "className": "Class 10th", "registered": "120", "passed": "120", "percentage": "100%" },
+      { "className": "Class 12th", "registered": "95", "passed": "94", "percentage": "98.9%" }
+    ],
+    "achievementGroups": [
+      {
+        "title": "Student Achievements",
+        "items": ["Merit certificates in academics", "Olympiad participation", "Subject excellence awards"]
+      },
+      {
+        "title": "Extra School Achievements",
+        "items": ["Sports participation", "Cultural event recognition", "Creative arts and activity awards"]
+      },
+      {
+        "title": "Inter School Achievements",
+        "items": ["Debate and elocution competitions", "Science exhibitions", "Team events and competitions"]
+      },
+      {
+        "title": "School Awards",
+        "items": ["Academic excellence recognition", "Community participation", "Holistic development initiatives"]
+      }
+    ]
+  },
+  "admission": {
+    "steps": [
+      "Submit the admission enquiry form or contact the school office.",
+      "Visit the campus and understand the academic program.",
+      "Complete interaction or assessment as guided by the admission team.",
+      "Submit required documents and confirm admission formalities."
+    ],
+    "documents": [
+      "Birth certificate",
+      "Previous school report card",
+      "Transfer certificate, if applicable",
+      "Student Aadhaar card",
+      "Parent Aadhaar card",
+      "Passport-size photographs"
+    ],
+    "brochurePath": "/documents/school-brochure.pdf"
+  },
+  "contact": {
+    "cards": [
+      {
+        "label": "Phone",
+        "valueKey": "phone",
+        "helper": "Call the school office for admissions and general enquiries."
+      },
+      {
+        "label": "Email",
+        "valueKey": "email",
+        "helper": "Send documents, questions, or appointment requests by email."
+      },
+      {
+        "label": "Address",
+        "valueKey": "address",
+        "helper": "Visit the campus during school office hours."
+      }
+    ],
+    "officeHours": "Monday to Saturday, 9:00 AM to 4:00 PM",
+    "admissionsNote": "Visit the school office or call for appointment details."
+  },
+  "mpdDocuments": [
+    {
+      "title": "Mandatory Public Disclosure",
+      "description": "CBSE Mandatory Public Disclosure document in the revised Appendix IX format.",
+      "href": "/documents/cbse-mandatory-public-disclosure.pdf"
+    },
+    {
+      "title": "Comprehensive Information Format",
+      "description": "Comprehensive information document for school disclosure and records.",
+      "href": "/documents/comprehensive-information-format.pdf"
+    }
+  ],
+  "facilities": [
+    {
+      "title": "Smart Classrooms",
+      "description": "Comfortable classrooms planned for focused learning and active participation."
+    },
+    {
+      "title": "Science Laboratories",
+      "description": "Practical lab spaces that help students understand concepts through experiments."
+    },
+    {
+      "title": "Computer Lab",
+      "description": "Digital learning support for technology skills, projects, and guided practice."
+    },
+    {
+      "title": "Library",
+      "description": "Reading and reference resources to encourage curiosity and independent study."
+    },
+    {
+      "title": "Sports Facilities",
+      "description": "Spaces for physical education, fitness, teamwork, and school competitions."
+    },
+    {
+      "title": "Transport Support",
+      "description": "Organized transport assistance for safe and convenient daily travel."
+    },
+    {
+      "title": "Safety & Security",
+      "description": "Campus supervision and safety practices for a secure school environment."
+    },
+    {
+      "title": "Activity Areas",
+      "description": "Dedicated spaces for co-curricular activities, events, and student expression."
+    }
+  ],
+  "committees": [
+    {
+      "title": "School Management Committee",
+      "purpose": "Supports institutional planning, policy implementation, and overall school development.",
+      "members": ["Chairperson", "Principal / Member Secretary", "Teacher Representatives", "Parent Representatives", "Management Nominees"]
+    },
+    {
+      "title": "Parent Teacher Association",
+      "purpose": "Creates regular communication between parents and teachers for student progress and school improvement.",
+      "members": ["Principal", "Teacher Representatives", "Parent Representatives", "Class Coordinators"]
+    },
+    {
+      "title": "Transport Committee",
+      "purpose": "Monitors student transport safety, routes, discipline, and parent communication related to school travel.",
+      "members": ["Transport Incharge", "School Representative", "Parent Representative", "Driver / Vendor Representative"]
+    },
+    {
+      "title": "School Safety Committee",
+      "purpose": "Reviews campus safety, emergency readiness, supervision, and student protection practices.",
+      "members": ["Principal", "Safety Incharge", "Teacher Representatives", "Parent Representative", "Support Staff Representative"]
+    },
+    {
+      "title": "Women Grievance Committee",
+      "purpose": "Provides a safe channel for grievance redressal and promotes dignity, safety, and respect on campus.",
+      "members": ["Presiding Officer", "Female Staff Representative", "Management Representative", "External Advisor / Member"]
+    }
+  ]
+}
