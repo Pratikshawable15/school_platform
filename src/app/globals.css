@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f4ee;
+  --foreground: #1d2939;
+  --brand-navy: #08345f;
+  --brand-blue: #0d5a9b;
+  --brand-gold: #f7b731;
+  --brand-green: #1d8a63;
+  --brand-red: #c83c32;
+  --ink-soft: #667085;
+  --line-soft: #e7dfd2;
 }
 
 @theme inline {
@@ -10,13 +17,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
@@ -48,4 +48,73 @@ span,
 li,
 button {
   overflow-wrap: anywhere;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8, 52, 95, 0.035) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(8, 52, 95, 0.03) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--brand-red);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.section-kicker::before {
+  content: "";
+  width: 2rem;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--brand-gold);
+}
+
+.school-card {
+  border: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 16px 35px rgba(16, 24, 40, 0.08);
+}
+
+.school-card:hover {
+  border-color: rgba(13, 90, 155, 0.28);
+  box-shadow: 0 22px 46px rgba(8, 52, 95, 0.13);
+}
+
+.button-primary {
+  background: var(--brand-gold);
+  color: #08213c;
+  font-weight: 900;
+  border-radius: 4px;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  box-shadow: 0 12px 24px rgba(247, 183, 49, 0.22);
+}
+
+.button-primary:hover {
+  background: #ffd05b;
+  transform: translateY(-1px);
+}
+
+.button-secondary {
+  background: var(--brand-navy);
+  color: #ffffff;
+  font-weight: 900;
+  border-radius: 4px;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.button-secondary:hover {
+  background: var(--brand-blue);
+  transform: translateY(-1px);
 }

@@ -19,10 +19,14 @@ export default function FacilitiesPage() {
         subtitle="Facilities that support academic learning, physical development, creativity, safety, and student comfort."
         crumbs={[{ label: "Facilities" }]}
       />
-    <section className="max-w-7xl mx-auto px-4 py-12">
+    <section className="max-w-7xl mx-auto px-4 py-14 md:py-18">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-12">
         <div>
-          <p className="text-gray-600 leading-relaxed">
+          <span className="section-kicker mb-3">Campus Life</span>
+          <h2 className="text-3xl md:text-4xl font-black text-[#101828] leading-tight mb-5">
+            Spaces planned for active, confident learning
+          </h2>
+          <p className="text-[#667085] leading-relaxed text-base md:text-lg">
             Our facilities support academic learning, physical development,
             creativity, safety, and the everyday comfort of students.
           </p>
@@ -30,7 +34,7 @@ export default function FacilitiesPage() {
         <img
           src={config.homepage.welcome.image}
           alt="School facilities"
-          className="w-full h-64 sm:h-[340px] object-cover rounded-lg shadow-xl"
+          className="w-full h-64 sm:h-[340px] object-cover rounded-sm shadow-2xl border-8 border-white"
         />
       </div>
 
@@ -38,15 +42,15 @@ export default function FacilitiesPage() {
         {facilities.map((facility) => (
           <article
             key={facility.title}
-            className="bg-white border border-gray-100 rounded-lg shadow-sm p-6 hover:shadow-md transition"
+            className="school-card rounded-sm p-6 transition border-t-4 border-t-[#f7b731]"
           >
             <div className="flex items-start gap-4 mb-4">
               <IconBadge label={facility.title}>{facility.title.slice(0, 2).toUpperCase()}</IconBadge>
-              <h2 className={`text-lg font-bold ${config.theme.textPrimary}`}>
+              <h2 className="text-lg font-black text-[#08345f]">
                 {facility.title}
               </h2>
             </div>
-            <p className="text-sm text-gray-600 leading-relaxed">
+            <p className="text-sm text-[#667085] leading-relaxed">
               {facility.description}
             </p>
           </article>

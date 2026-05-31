@@ -59,10 +59,9 @@ export default function Header() {
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50">
-      <div
-        className={`${config.theme.primary} text-white text-xs py-2 px-4 flex flex-col items-start gap-2 sm:flex-row sm:justify-between sm:items-center`}
-      >
-        <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+      <div className="bg-[#08345f] text-white text-xs px-4">
+        <div className="max-w-7xl mx-auto py-2 flex flex-col items-start gap-2 sm:flex-row sm:justify-between sm:items-center">
+        <div className="flex flex-col gap-1 sm:flex-row sm:gap-5">
           <span>
             <strong>Affiliation No:</strong> {config.school.affiliation_id}
           </span>
@@ -73,13 +72,14 @@ export default function Header() {
         <Link
           href="/admission"
           onClick={closeMenus}
-          className={`${config.theme.accent} hover:opacity-90 text-blue-900 font-bold px-3 py-1 rounded transition`}
+          className="bg-[#f7b731] hover:bg-[#ffd05b] text-[#08213c] font-black px-4 py-1.5 rounded-sm transition uppercase tracking-wide"
         >
           Admission Open
         </Link>
+        </div>
       </div>
 
-      <nav className="bg-white shadow-md">
+      <nav className="bg-white/95 shadow-[0_10px_30px_rgba(8,52,95,0.12)] backdrop-blur">
         <div className="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
           <Link
             href="/"
@@ -87,24 +87,24 @@ export default function Header() {
             onClick={closeMenus}
           >
             <div
-              className={`w-10 h-10 sm:w-12 sm:h-12 ${config.theme.primary} rounded-full flex items-center justify-center text-white font-bold text-lg sm:text-xl shrink-0`}
+              className="w-11 h-11 sm:w-14 sm:h-14 bg-[#08345f] rounded-sm flex items-center justify-center text-white font-black text-lg sm:text-2xl shrink-0 border-b-4 border-[#f7b731]"
             >
               {config.school.name.charAt(0)}
             </div>
             <div className="min-w-0">
               <span
-                className={`font-extrabold text-base sm:text-xl ${config.theme.textPrimary} block tracking-tight leading-tight`}
+                className="font-black text-base sm:text-xl text-[#08345f] block tracking-tight leading-tight"
               >
                 {config.school.name}
               </span>
-              <span className="text-[10px] sm:text-xs text-gray-500 block uppercase tracking-wider leading-snug">
+              <span className="text-[10px] sm:text-xs text-[#c83c32] block uppercase tracking-wider leading-snug font-bold">
                 {config.school.tagline}
               </span>
             </div>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-3 xl:gap-5 font-semibold text-gray-700 text-sm ml-auto">
-            <Link href="/" onClick={closeMenus} className={`hover:${config.theme.textPrimary} transition`}>
+          <div className="hidden lg:flex items-center gap-3 xl:gap-5 font-bold text-gray-700 text-sm ml-auto">
+            <Link href="/" onClick={closeMenus} className="hover:text-[#0d5a9b] transition">
               Home
             </Link>
 
@@ -112,20 +112,20 @@ export default function Header() {
               <button
                 type="button"
                 onClick={toggleAbout}
-                className={`hover:${config.theme.textPrimary} transition flex items-center gap-1`}
+                className="hover:text-[#0d5a9b] transition flex items-center gap-1"
               >
                 About Us
                 <span className="text-xs">{aboutOpen ? "^" : "v"}</span>
               </button>
 
               {aboutOpen && (
-                <div className="absolute top-8 left-0 bg-white shadow-lg rounded-md py-2 w-56 z-50 border">
+                <div className="absolute top-8 left-0 bg-white shadow-xl rounded-sm py-2 w-60 z-50 border border-[#e7dfd2]">
                   {aboutLinks.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
                       onClick={closeMenus}
-                      className="block px-4 py-2 hover:bg-gray-100"
+                      className="block px-4 py-2 hover:bg-[#f7f4ee] hover:text-[#0d5a9b]"
                     >
                       {item.label}
                     </Link>
@@ -138,20 +138,20 @@ export default function Header() {
               <button
                 type="button"
                 onClick={toggleAcademics}
-                className={`hover:${config.theme.textPrimary} transition flex items-center gap-1`}
+                className="hover:text-[#0d5a9b] transition flex items-center gap-1"
               >
                 Academics
                 <span className="text-xs">{academicsOpen ? "^" : "v"}</span>
               </button>
 
               {academicsOpen && (
-                <div className="absolute top-8 left-0 bg-white shadow-lg rounded-md py-2 w-60 z-50 border">
+                <div className="absolute top-8 left-0 bg-white shadow-xl rounded-sm py-2 w-64 z-50 border border-[#e7dfd2]">
                   {academicLinks.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
                       onClick={closeMenus}
-                      className="block px-4 py-2 hover:bg-gray-100"
+                      className="block px-4 py-2 hover:bg-[#f7f4ee] hover:text-[#0d5a9b]"
                     >
                       {item.label}
                     </Link>
@@ -160,19 +160,19 @@ export default function Header() {
               )}
             </div>
 
-            <Link href="/facilities" onClick={closeMenus} className={`hover:${config.theme.textPrimary} transition`}>
+            <Link href="/facilities" onClick={closeMenus} className="hover:text-[#0d5a9b] transition">
               Facilities
             </Link>
 
-            <Link href="/committees" onClick={closeMenus} className={`hover:${config.theme.textPrimary} transition`}>
+            <Link href="/committees" onClick={closeMenus} className="hover:text-[#0d5a9b] transition">
               Committees
             </Link>
 
-            <Link href="/gallery" onClick={closeMenus} className={`hover:${config.theme.textPrimary} transition`}>
+            <Link href="/gallery" onClick={closeMenus} className="hover:text-[#0d5a9b] transition">
               Gallery
             </Link>
 
-            <Link href="/admission" onClick={closeMenus} className={`hover:${config.theme.textPrimary} transition`}>
+            <Link href="/admission" onClick={closeMenus} className="hover:text-[#0d5a9b] transition">
               Admission
             </Link>
 
@@ -180,14 +180,14 @@ export default function Header() {
               CBSE MPD
             </Link>
 
-            <Link href="/contact" onClick={closeMenus} className={`hover:${config.theme.textPrimary} transition`}>
+            <Link href="/contact" onClick={closeMenus} className="hover:text-[#0d5a9b] transition">
               Contact
             </Link>
           </div>
 
           <button
             type="button"
-            className="lg:hidden shrink-0 text-sm font-bold border border-gray-200 rounded px-3 py-2 leading-none"
+            className="lg:hidden shrink-0 text-sm font-black border border-[#e7dfd2] rounded-sm px-3 py-2 leading-none text-[#08345f]"
             onClick={toggleMobileMenu}
             aria-label="Toggle navigation menu"
           >
@@ -196,7 +196,7 @@ export default function Header() {
         </div>
 
         {menuOpen && (
-          <div className="lg:hidden bg-white shadow-md px-4 py-4 space-y-4 font-semibold text-gray-700">
+          <div className="lg:hidden bg-white shadow-md px-4 py-4 space-y-4 font-bold text-gray-700 border-t border-[#e7dfd2]">
             <Link href="/" className="block" onClick={closeMenus}>
               Home
             </Link>
@@ -205,19 +205,19 @@ export default function Header() {
               <button
                 type="button"
                 onClick={toggleAbout}
-                className={`hover:${config.theme.textPrimary} transition flex items-center gap-1`}
+                className="hover:text-[#0d5a9b] transition flex items-center gap-1"
               >
                 About Us
                 <span>{aboutOpen ? "^" : "v"}</span>
               </button>
 
               {aboutOpen && (
-                <div className="mt-2 bg-white shadow-lg rounded-md py-3 w-full">
+                <div className="mt-2 bg-[#f7f4ee] rounded-sm py-3 w-full">
                   {aboutLinks.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="block px-4 py-2 hover:bg-gray-100"
+                      className="block px-4 py-2 hover:bg-white"
                       onClick={closeMenus}
                     >
                       {item.label}
@@ -231,19 +231,19 @@ export default function Header() {
               <button
                 type="button"
                 onClick={toggleAcademics}
-                className={`hover:${config.theme.textPrimary} transition flex items-center gap-1`}
+                className="hover:text-[#0d5a9b] transition flex items-center gap-1"
               >
                 Academics
                 <span>{academicsOpen ? "^" : "v"}</span>
               </button>
 
               {academicsOpen && (
-                <div className="mt-2 bg-white shadow-lg rounded-md py-3 w-full">
+                <div className="mt-2 bg-[#f7f4ee] rounded-sm py-3 w-full">
                   {academicLinks.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="block px-4 py-2 hover:bg-gray-100"
+                      className="block px-4 py-2 hover:bg-white"
                       onClick={closeMenus}
                     >
                       {item.label}
